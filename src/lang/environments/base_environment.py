@@ -1,9 +1,10 @@
 """Environment Base Class."""
 
 import abc
+from pathlib import Path
 
 
-class Env[StateType, ObsType, ActType](abc.ABC):
+class Env[S, O, A, T](abc.ABC):
     """Base class for environments."""
 
     @abc.abstractmethod
@@ -11,17 +12,21 @@ class Env[StateType, ObsType, ActType](abc.ABC):
         """Reset Environment."""
 
     @abc.abstractmethod
-    def step(self, act: ActType) -> None:
+    def step(self, act: A) -> None:
         """Step with action."""
 
     @abc.abstractmethod
-    def get_state(self) -> StateType:
+    def get_state(self) -> S:
         """Get the full environment state."""
 
     @abc.abstractmethod
-    def set_state(self, state: StateType) -> None:
+    def set_state(self, state: S) -> None:
         """Set the full environment state."""
 
     @abc.abstractmethod
-    def get_obs(self) -> ObsType:
+    def get_obs(self) -> O:
         """Get observation."""
+
+    @abc.abstractmethod
+    def plot_trajectory(self, trajs: list[T], outfile: Path) -> None:
+        """Save a plot of the trajectories to outfile."""

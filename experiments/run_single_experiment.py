@@ -11,7 +11,7 @@ from omegaconf import DictConfig
 from lang.approaches.base_approach import Approach
 from lang.benchmarks.base_benchmark import Benchmark
 from lang.structs import Task
-from lang.utils import get_plan_cost, plan_is_valid
+from lang.utils.plan_utils import get_plan_cost, plan_is_valid
 
 
 @hydra.main(version_base=None, config_name="config", config_path="conf/")
