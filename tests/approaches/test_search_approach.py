@@ -4,7 +4,7 @@ import numpy as np
 
 from lang.approaches.search_approach import SearchApproach
 from lang.benchmarks.maze_benchmark import MazeBenchmark
-from lang.utils import plan_is_valid
+from lang.utils.plan_utils import plan_is_valid
 
 
 def test_search_approach():

@@ -1,4 +1,4 @@
-"""Utility functions."""
+"""Utility functions for plans."""
 
 from lang.benchmarks.base_benchmark import Benchmark
 from lang.structs import Action, Task

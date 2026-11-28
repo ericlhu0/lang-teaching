@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from typing import Hashable, TypeAlias
 
-# Define some data structures for this example repository (to be changed).
 State: TypeAlias = Hashable
+Observation: TypeAlias = Hashable
 Action: TypeAlias = int
 Goal: TypeAlias = str
 
