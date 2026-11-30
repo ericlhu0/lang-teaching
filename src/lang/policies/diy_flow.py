@@ -63,7 +63,9 @@ class DIYFlowPolicy(nn.Module, Policy[O, A]):
         """Sample an action."""
         return self.get_action(obs)
 
-    def train_flow(self, dataset: Dataset[tuple[O, A]], epochs: int) -> dict[int, float]:
+    def train_flow(
+        self, dataset: Dataset[tuple[O, A]], epochs: int
+    ) -> dict[int, float]:
         """Train with flow-matching loss."""
         loader = DataLoader(dataset, batch_size=None, shuffle=True)
         train_log: dict[int, float] = {}
