@@ -21,7 +21,7 @@ jobs:
       - name: Check formatting
         run: |
           uv run black --check --verbose .
-          uv run docformatter --check -r . --exclude venv third_party
+          uv run docformatter --check -r src tests experiments
           uv run ruff check --select I .
   linting:
     runs-on: ubuntu-latest
