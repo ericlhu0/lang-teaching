@@ -16,6 +16,7 @@ dependencies = [
    "hydra-core",
    "omegaconf",
    "tomsutils@git+https://github.com/tomsilver/toms-utils.git",
+   "mip",
 ]
 
 [project.optional-dependencies]
@@ -36,10 +37,12 @@ lang = ["py.typed"]
 [tool.black]
 line-length = 88
 target-version = ["py312"]
+extend-exclude = "third_party"
 
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+extend-exclude = ["third_party"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "PL"]
@@ -57,10 +60,18 @@ wrap-descriptions = 88
 strict_equality = true
 disallow_untyped_calls = true
 warn_unreachable = true
-exclude = ["venv/*", ".venv/*"]
+exclude = ["venv/*", ".venv/*", "third_party/"]
 
 [[tool.mypy.overrides]]
 module = [
     "matplotlib.*",
+    "mip.*",
 ]
 ignore_missing_imports = true
+
+[tool.uv]
+# egl-probe (via mip -> robomimic) has no wheel and its CMakeLists requires CMake < 4.
+extra-build-dependencies = { egl-probe = ["cmake<4"] }
+
+[tool.uv.sources]
+mip = { path = "third_party/much-ado-about-noising", editable = true }
